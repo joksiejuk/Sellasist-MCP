@@ -21,7 +21,7 @@ data in your Sellasist account.
 ## Installation
 
 ```bash
-git clone <repository-url> sellasist-mcp
+git clone https://github.com/joksiejuk/Sellasist-MCP.git sellasist-mcp
 cd sellasist-mcp
 python3 -m venv .venv
 .venv/bin/pip install -e .

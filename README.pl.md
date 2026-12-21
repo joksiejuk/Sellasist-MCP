@@ -18,7 +18,7 @@ na Twoim koncie Sellasist.
 ## Instalacja
 
 ```bash
-git clone <adres-repozytorium> sellasist-mcp
+git clone https://github.com/joksiejuk/Sellasist-MCP.git sellasist-mcp
 cd sellasist-mcp
 python3 -m venv .venv
 .venv/bin/pip install -e .
