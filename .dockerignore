@@ -1,0 +1,21 @@
+# Sekrety nigdy nie trafiają do obrazu
+.env
+.env.*
+!.env.example
+
+.venv/
+.venv-*/
+.git/
+.vscode/
+tests/
+**/__pycache__/
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+compose*.yaml
+Dockerfile
+.github/
+CLAUDE.md
+*.bak
+*.bak-*

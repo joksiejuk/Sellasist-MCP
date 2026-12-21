@@ -1,0 +1,55 @@
+# Przykład uruchomienia serwera Sellasist MCP jako usługi HTTP.
+#
+# 1. cp .env.example .env  – uzupełnij SELLASIST_API_KEY, SELLASIST_URL i SELLASIST_MCP_TOKEN
+#    (token: openssl rand -hex 32)
+# 2. docker compose -f compose.example.yaml up -d --build
+# 3. Klient MCP: http://127.0.0.1:8000/mcp z nagłówkiem "Authorization: Bearer <token>"
+
+services:
+  sellasist-mcp:
+    build: .
+    image: sellasist-mcp:latest
+    container_name: sellasist-mcp
+    restart: unless-stopped
+
+    # Sekrety z pliku .env (nie są wbudowane w obraz).
+    env_file:
+      - .env
+    environment:
+      SELLASIST_MCP_TRANSPORT: http
+      SELLASIST_MCP_HOST: 0.0.0.0
+      SELLASIST_MCP_PORT: "8000"
+      # Limit produktów na jedno wywołanie narzędzia (1–1000):
+      # SELLASIST_MAX_PRODUCTS_PER_CALL: "100"
+      # Tylko narzędzia odczytu:
+      # SELLASIST_READ_ONLY: "true"
+
+    # Port wystawiony wyłącznie na localhost hosta. Jeśli udostępniasz go dalej,
+    # postaw przed nim reverse proxy z TLS – token Bearer nie może iść otwartym tekstem.
+    ports:
+      - "127.0.0.1:8000:8000"
+
+    # Narzędzie add_product_image(image_path=...) widzi tylko system plików kontenera.
+    # Aby dodawać zdjęcia z dysku, zamontuj katalog i podawaj ścieżki /data/images/...
+    # volumes:
+    #   - ./images:/data/images:ro
+
+    # Utwardzenie kontenera
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s

@@ -1,0 +1,25 @@
+# Sekrety
+.env
+.env.*
+!.env.example
+
+# Środowiska Pythona
+.venv/
+.venv-*/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+
+# Lokalne ustawienia narzędzi
+.vscode/
+.idea/
+.claude/settings.local.json
+
+# Kopie zapasowe
+*.bak
+*.bak-*
+
+# Raporty i eksporty
+*.xlsx
