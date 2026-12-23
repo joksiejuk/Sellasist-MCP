@@ -108,7 +108,8 @@ dodawać zdjęcia z dysku, zamontuj katalog (przykład w `compose.example.yaml`)
   zwracają najwyżej `SELLASIST_MAX_PRODUCTS_PER_CALL` pozycji. Większy `limit` jest obniżany,
   a wynik zawiera `note` i `next_offset` do pobrania kolejnej strony.
 - **Zapis masowy** (`bulk_update_products`, `update_product_stock`, `relink_product_offers`,
-  `add_products_to_set`, `update_product_set`, `bulk_update_product_sets`): lista dłuższa niż
+  `add_products_to_set`, `update_product_set`, `bulk_update_product_sets`,
+  `bulk_assign_qualities` – liczone w parach produkt + parametr): lista dłuższa niż
   limit jest **odrzucana w całości** – nic nie zostaje wysłane do Sellasist.
 
 ## Narzędzia zapisu
@@ -126,7 +127,7 @@ dodawać zdjęcia z dysku, zamontuj katalog (przykład w `compose.example.yaml`)
 | Obszar | Odczyt | Zapis / usuwanie |
 |---|---|---|
 | Produkty | `list_products`, `get_product`, `list_products_bulk`, `list_bestsellers`, `list_product_logs` | `create_product`, `update_product`, `bulk_update_products` |
-| Parametry w produkcie | – | `assign_quality_to_product`, `unassign_quality_from_product` |
+| Parametry w produkcie | – | `assign_quality_to_product`, `bulk_assign_qualities`, `unassign_quality_from_product` |
 | Warianty produktów | `list_product_variants`, `get_product_variant` | `create_product_variant`, `update_product_variant` |
 | Słowniki wariantów | `list_/get_variant_groups`, `list_/get_variants`, `list_/get_variant_properties` | `create_variant_group`, `create_variant`, `create_variant_property` |
 | Stany i magazyny | `get_product_stock`, `list_storages`, `get_storage` | `update_product_stock`, `create_/update_/delete_storage` |

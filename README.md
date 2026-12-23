@@ -112,7 +112,8 @@ system – to upload images from disk, mount a directory (example in `compose.ex
   at most `SELLASIST_MAX_PRODUCTS_PER_CALL` items. A larger `limit` is lowered, and the
   result includes a `note` and `next_offset` for fetching the next page.
 - **Bulk writes** (`bulk_update_products`, `update_product_stock`, `relink_product_offers`,
-  `add_products_to_set`, `update_product_set`, `bulk_update_product_sets`): a list longer
+  `add_products_to_set`, `update_product_set`, `bulk_update_product_sets`,
+  `bulk_assign_qualities` – counted in product + parameter pairs): a list longer
   than the limit is **rejected as a whole** – nothing is sent to Sellasist.
 
 ## Write tools
@@ -130,7 +131,7 @@ system – to upload images from disk, mount a directory (example in `compose.ex
 | Area | Read | Write / delete |
 |---|---|---|
 | Products | `list_products`, `get_product`, `list_products_bulk`, `list_bestsellers`, `list_product_logs` | `create_product`, `update_product`, `bulk_update_products` |
-| Parameters on a product | – | `assign_quality_to_product`, `unassign_quality_from_product` |
+| Parameters on a product | – | `assign_quality_to_product`, `bulk_assign_qualities`, `unassign_quality_from_product` |
 | Product variants | `list_product_variants`, `get_product_variant` | `create_product_variant`, `update_product_variant` |
 | Variant dictionaries | `list_/get_variant_groups`, `list_/get_variants`, `list_/get_variant_properties` | `create_variant_group`, `create_variant`, `create_variant_property` |
 | Stock and warehouses | `get_product_stock`, `list_storages`, `get_storage` | `update_product_stock`, `create_/update_/delete_storage` |
